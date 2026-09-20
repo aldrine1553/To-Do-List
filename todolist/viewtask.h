@@ -4,32 +4,21 @@
 #include <iostream>
 #include <fstream>
 #include <cstring>
+#include <string>
 #include <iomanip>
 
 using namespace std;
 
 inline void viewTasks() {
 	ifstream task_file("tasks.txt");
-  string choice;
-  string add_tasks;
+  string line;
 
-	cout << "Want to view your tasks? y/n: ";
-	cin >> choice;
-	cin.ignore();
-  cout << "\t=======ALL_TASKS=======" << endl;
-	while(choice != "n" &&  choice != "N") {
-
-  if(choice == "n" && choice == "N"){
-		break;
-	}
-  int i;
-    for(i = 1; getline(task_file, add_tasks); ++i) {
-      cout << i << ". " << add_tasks << endl;
+	
+  cout << "===========ALL_TASKS===========" << endl;
+	
+    for(int i = 1; getline(task_file, line); ++i) {
+      string task_text = line.substr(0, line.find("\t"));
+      cout << i << ". " << task_text << endl;
     }
-  cout << "Want to quit? y/n: ";
-  cin >> choice;
-  cin.ignore();
-  }
 }
-
 #endif
